@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chess vs Stockfish – Free Board</title>
+  <meta name="description" content="Play chess against the Stockfish engine on a clean, ad-free board." />
+
+  <!-- Chessboard.js CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/chessboard.js/1.0.0/chessboard.min.css" />
+
+  <!-- Custom styles -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-content">
+      <div class="logo">
+        <span class="logo-mark">♞</span>
+        <span class="logo-text">Chess vs Stockfish</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section main-section">
+      <div class="container board-layout">
+        <div class="board-wrapper">
+          <h1>Play vs Stockfish</h1>
+          <p class="subtitle">
+            You play <strong>White</strong>. Drag pieces to make a move. Stockfish will respond automatically.
+          </p>
+
+          <div id="board" class="main-board"></div>
+
+          <div class="controls">
+            <button class="btn primary" onclick="newGame()">New Game</button>
+            <button class="btn secondary" onclick="undoLastMove()">Undo Last Move</button>
+          </div>
+
+          <div class="status-panel">
+            <p><strong>Turn:</strong> <span id="turn-indicator">White</span></p>
+            <p><strong>Status:</strong> <span id="status-indicator">Game in progress</span></p>
+          </div>
+        </div>
+
+        <div class="side-panel">
+          <div class="panel">
+            <h2>Engine Info</h2>
+            <p><strong>Engine:</strong> Stockfish</p>
+            <p><strong>Depth:</strong> <span id="engine-depth">12</span></p>
+            <p><strong>Last evaluation:</strong> <span id="engine-eval">–</span></p>
+            <p><strong>Best move:</strong> <span id="engine-bestmove">–</span></p>
+          </div>
+
+          <div class="panel">
+            <h2>Move List</h2>
+            <ol id="move-history" class="move-history"></ol>
+          </div>
+
+          <div class="panel">
+            <h2>Log</h2>
+            <div id="log" class="log"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>© <span id="year"></span> Chess vs Stockfish. Free & ad‑free.</p>
+    </div>
+  </footer>
+
+  <!-- Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/chessboard.js/1.0.0/chessboard.min.js"></script>
+
+  <!-- Stockfish (Web Worker style) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/stockfish/11.0.0/stockfish.js"></script>
+
+  <!-- Custom script -->
+  <script src="script.js"></script>
+</body>
+</html>
